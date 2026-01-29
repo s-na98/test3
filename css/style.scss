@@ -1,0 +1,1290 @@
+@charset "UTF-8";
+@use "mixin";
+
+
+@font-face {
+    font-family: "KleeOne";
+    src: url("../fonts/KleeOne-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "KleeOne";
+    src: url("../fonts/KleeOne-SemiBold.ttf") format("truetype");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+html {
+    font-size: 100%;
+    box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: inherit;
+}
+
+body {
+    font-family: "Klee One", cursive;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 1rem;
+
+    color: #333333;
+}
+
+img {
+    max-width: 100%;
+    vertical-align: bottom;
+}
+
+li {
+    list-style: none;
+}
+
+a {
+    color: #333;
+    text-decoration: none;
+    display: inline-block;
+}
+
+// ----------------------------------------------------
+// メインページ
+// ----------------------------------------------------
+main,
+footer {
+    margin-left: 290px;
+
+}
+
+.wrapper {
+    padding: 0 3%;
+}
+
+@include mixin.sp {
+    main {
+        display: block;
+        padding-top: 80px;
+    }
+
+
+
+    main,
+    footer {
+        margin-left: 0;
+    }
+
+}
+
+.pc-only {
+    display: block;
+}
+
+.sp-only {
+    display: none;
+}
+
+
+@include mixin.sp {
+    .pc-only {
+        display: none;
+    }
+
+    .sp-only {
+        display: block;
+    }
+}
+
+
+// ----------------------------------------------------
+// サイドバー
+// ----------------------------------------------------
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: #FFFBF2;
+    height: 100vh;
+    overflow-y: hidden;
+    width: 290px;
+
+    .sidebar-inner {
+        margin-top: 120px;
+        height: 100vh;
+        overflow-y: auto;
+        scrollbar-width: none; // Firefox
+        -ms-overflow-style: none;
+
+        @include mixin.sp {
+            height: auto;
+            overflow: visible;
+        }
+    }
+
+    .sidebar-inner::-webkit-scrollbar {
+        display: none; // Chrome / Safari
+    }
+
+
+    // --------------------------------------
+    // カテゴリー検索
+    // --------------------------------------
+
+    .category {
+        width: 90%;
+        margin-inline: auto;
+        // margin-top: 120px;
+        margin-bottom: 80px;
+
+
+
+        h3 {
+            padding-bottom: 10px;
+            padding-left: 2%;
+            border-bottom: 1px solid #E8D3A2;
+            position: sticky;
+            top: 0;
+            background-color: #FFFBF2;
+            z-index: 2;
+        }
+    }
+
+    summary {
+        list-style: none;
+        display: block;
+    }
+
+    summary::-webkit-details-marker {
+        display: none;
+    }
+
+
+    .layer2 {
+        padding-left: 15px;
+    }
+
+    .layer3 {
+        padding-left: 15px;
+    }
+
+    li {
+        &.layer2 {
+            padding-left: 30px;
+        }
+
+        &.layer3 {
+            padding-left: 30px;
+        }
+
+        &.layer4 {
+            padding-left: 30px;
+        }
+    }
+
+    .details {
+        &.layer1 {
+            border-top: 1px solid #E8D3A2;
+
+            &:first-of-type {
+                border-top: none;
+            }
+
+            &:last-of-type {
+                border-bottom: 1px solid #E8D3A2;
+            }
+        }
+
+        &.layer2 {
+            padding-left: 15px;
+        }
+
+        &.layer3 {
+            padding-left: 15px;
+        }
+    }
+
+
+
+    .details-summary {
+        position: relative;
+        display: block;
+        padding: 15px;
+        color: #333;
+        font-weight: bold;
+
+
+        &:hover {
+            cursor: pointer;
+            opacity: 0.8;
+        }
+
+        .btn {
+            position: absolute;
+            top: 42%;
+            right: 10px;
+            width: 10px;
+            height: 10px;
+            transform-origin: center center;
+            transition-duration: 0.2s;
+
+            &:before,
+            &:after {
+                content: "";
+                background-color: #E8D3A2;
+                width: 10px;
+                height: 1px;
+                position: absolute;
+                top: 5px;
+                right: 0;
+                transform-origin: center center;
+            }
+
+            &:before {
+                width: 1px;
+                height: 10px;
+                top: 0;
+                right: 5px;
+            }
+        }
+
+        &.is-active {
+            .btn {
+                -webkit-transform: rotate(-180deg);
+                transform: rotate(-180deg);
+
+                &:before {
+                    content: none;
+                }
+            }
+        }
+    }
+
+    .details-summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .details-content {
+        color: #333;
+        font-weight: bold;
+    }
+
+    .details-content-item {
+        padding: 15px;
+
+        &:hover {
+            cursor: pointer;
+            opacity: 0.8;
+        }
+    }
+
+
+}
+
+.sns-icon {
+
+    ul {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+    }
+
+    img {
+        width: 45px;
+    }
+
+
+}
+
+@include mixin.sp {
+
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        margin-top: 60px;
+
+        .category {
+            margin-top: 60px;
+            margin-bottom: 60px;
+        }
+
+        .sns-icon {
+            display: none;
+        }
+    }
+}
+
+
+// ----------------------------------------------------
+// ヘッダー
+// ----------------------------------------------------
+header {
+
+    h1 {
+        position: fixed;
+        top: 5px;
+        left: 10px;
+        z-index: 40;
+        line-height: 0;
+
+
+
+        img {
+            width: 180px;
+        }
+
+        @include mixin.sp {
+            // position: static;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #fff;
+            padding-top: 10px;
+
+            img {
+                width: 150px;
+            }
+        }
+    }
+
+    padding-top: 30px;
+
+    p {
+        margin-left: 10px;
+
+    }
+
+    .pc-header {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 30px;
+        margin-right: 20px;
+
+    }
+
+    .cart {
+        transition: transform 0.5s;
+        padding-top: 5px;
+
+        img {
+            width: 35px;
+        }
+    }
+
+    .cart:hover {
+        transform: scale(1.05);
+    }
+
+    .navi {
+        display: flex;
+        margin-top: 20px;
+        justify-content: flex-end;
+        gap: 30px;
+
+        li {
+            display: flex;
+            align-items: flex-end;
+
+            .border {
+                text-align: center;
+                outline: none;
+                border-bottom: 2px;
+            }
+
+
+            .border {
+                position: relative;
+            }
+
+            .border::after {
+                position: absolute;
+                left: 0;
+                content: '';
+                width: 100%;
+                height: 1.5px;
+                background: #E8D3A2;
+                bottom: -10px;
+                transform: scale(0, 1);
+                transition: transform 0.5s;
+                transform-origin: center top;
+            }
+
+            .border:hover::after {
+                transform: scale(1, 1)
+            }
+
+        }
+
+    }
+
+}
+
+@include mixin.sp {
+    header {
+        padding-top: 15px;
+
+        p {
+            font-size: 0.875rem;
+        }
+
+        .navi {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            background-color: #E8D3A2;
+            width: 300px;
+            height: 100vh;
+            z-index: 100;
+            opacity: 0;
+            overflow: hidden;
+            overflow-y: auto;
+            transition: all 0.7s;
+
+            flex-direction: column;
+            justify-content: flex-start;
+            margin-top: 0;
+            padding-top: 100px;
+            padding-left: 20px;
+
+            li {
+
+                .border::after {
+                    content: none;
+                }
+            }
+
+            li:hover {
+                opacity: 0.7;
+            }
+        }
+
+
+        .cart {
+            position: fixed;
+            top: 15px;
+            right: 80px;
+            z-index: 95;
+
+            img {
+                width: 30px;
+            }
+        }
+
+
+
+        .cart:hover {
+            transform: none;
+        }
+
+
+    }
+
+    .toggle_btn {
+        width: 32px;
+        height: 32px;
+        transition: all 0.5s;
+        cursor: pointer;
+        z-index: 110;
+        position: fixed;
+        top: 20px;
+        right: 30px;
+    }
+
+    .toggle_btn span {
+        display: block;
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 1.5px;
+        background-color: #333;
+        border-radius: 4px;
+        transition: all 1s;
+    }
+
+    .toggle_btn span:nth-child(1) {
+        top: 22%;
+    }
+
+    .toggle_btn span:nth-child(2) {
+        top: 50%;
+    }
+
+    .toggle_btn span:nth-child(3) {
+        top: 78%;
+    }
+
+    .open {
+        .toggle_btn span {
+            background-color: #333;
+        }
+
+        .toggle_btn span:nth-child(1) {
+            top: 50%;
+            -webkit-transform: rotate(-315deg);
+            transform: rotate(-315deg);
+        }
+
+        .toggle_btn span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .toggle_btn span:nth-child(3) {
+            top: 50%;
+            -webkit-transform: rotate(315deg);
+            transform: rotate(315deg);
+        }
+    }
+
+    .mask {
+        display: none;
+        transition: all 1s;
+    }
+
+
+    .open {
+        .mask {
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            opacity: 0.6;
+            z-index: 90;
+            cursor: pointer;
+        }
+
+        .navi {
+            right: 0;
+            opacity: 1;
+
+            li {
+                animation: fadeIn 1s ease 0.8s 1 normal backwards;
+            }
+
+            li:nth-child(1) {
+                animation-delay: 0.1s;
+            }
+
+            li:nth-child(2) {
+                animation-delay: 0.3s;
+            }
+
+            li:nth-child(3) {
+                animation-delay: 0.5s;
+            }
+
+            li:nth-child(4) {
+                animation-delay: 0.7s;
+            }
+
+            li:nth-child(5) {
+                animation-delay: 0.9s;
+            }
+        }
+    }
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+        /* 下から上がってくる */
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+
+
+// ----------------------------------------------------
+// ご挨拶
+// ----------------------------------------------------
+.greeting {
+    margin-top: 40px;
+    width: 100%;
+    max-width: 1000px;
+    margin-inline: auto;
+    padding: 20px 10px; // 余白
+    background-image: url("../img/greeting.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+.greeting-text {
+    margin-inline: auto;
+    width: 90%;
+
+}
+
+.greeting-text h2 {
+    text-align: center;
+    font-size: 1.125rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.greeting-text p {
+    line-height: 2;
+    margin-left: 5%;
+}
+
+@include mixin.sp {
+    .greeting-text {
+        flex-direction: column;
+        padding: 0 2%;
+        width: 100%;
+    }
+
+    .greeting-text p {
+        line-height: 1.8;
+        letter-spacing: -0.06em;
+        margin-left: 0;
+        font-size: 0.875rem;
+    }
+}
+
+// ----------------------------------------------------
+// SNS
+// ----------------------------------------------------
+.sns {
+    margin-top: 40px;
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 100px;
+
+    .sns-text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+
+        .sns-title {
+            font-size: 1rem;
+        }
+
+        .sns-subtitle {
+            color: #E8D3A2;
+            font-size: 0.75rem;
+            margin-top: 5px;
+        }
+    }
+
+    @include mixin.sp {
+        margin-top: 50px;
+        padding-right: 5%;
+        margin-bottom: 50px;
+        gap: 60px;
+
+    }
+}
+
+// ----------------------------------------------------
+// 四季の装い
+// ----------------------------------------------------
+.season-slide {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+}
+
+.swiper {
+    overflow: visible;
+}
+
+.contents {
+    position: relative;
+    padding: 0 40px;
+}
+
+/* 矢印本体（アイコン）のカスタム） */
+.swiper-button-prev::after,
+.swiper-button-next::after {
+    font-size: 20px !important;
+    /* 矢印の大きさ */
+    // font-weight: normal !important;
+    color: #E8D3A2;
+    /* 矢印の色 */
+
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* 前への矢印 */
+.swiper-button-prev {
+    left: 0 !important;
+}
+
+/* 次への矢印 */
+.swiper-button-next {
+    right: 0px !important;
+}
+
+.season-text {
+    width: 32%;
+
+
+    img {
+        width: 100%;
+    }
+}
+
+.season-img {
+    width: 65%;
+}
+
+.season-img .swiper {
+    width: 100%;
+}
+
+.swiper-slide {
+    text-align: center;
+}
+
+.swiper-slide img {
+    height: 280px;
+    width: 570px;
+    object-fit: contain;
+}
+
+@include mixin.sp {
+    .season-slide {
+        gap: 10px;
+    }
+
+    .contents {
+        padding: 0;
+    }
+
+    .swiper-button-prev::after,
+    .swiper-button-next::after {
+        display: none;
+    }
+
+    .season-text {
+        width: 42%;
+    }
+
+    .season-img {
+        width: 58%;
+    }
+
+    .swiper-slide img {
+        height: auto;
+    }
+
+    .swiper-pagination-bullet {
+        background: #E8D3A2;
+        opacity: 0.4;
+        width: 6px;
+        height: 6px
+    }
+
+    .swiper-pagination-bullet-active {
+        background: #E8D3A2;
+        opacity: 1;
+    }
+
+    .swiper-pagination {
+        position: static;
+        text-align: center;
+    }
+}
+
+
+// ----------------------------------------------------
+// 特集
+// ----------------------------------------------------
+.feature {
+    margin-top: 80px;
+    margin-inline: auto;
+
+    .feature-contents {
+        display: flex;
+        align-items: center;
+
+        gap: 10%;
+
+        .feature-img {
+            width: 50%;
+
+            img {
+                width: 100%;
+            }
+        }
+
+        .feature-img:hover {
+            opacity: 0.8;
+        }
+
+        .feature-text {
+            width: 35%;
+
+            img {
+                width: 100%;
+            }
+        }
+    }
+
+    @include mixin.sp {
+        margin-top: 60px;
+
+        .feature-contents {
+            gap: 5%;
+
+
+            .feature-text {
+                width: 40%;
+                padding: 0;
+                margin: 0;
+
+
+            }
+
+            .feature-img {
+                width: 60%;
+
+            }
+        }
+
+
+    }
+}
+
+// ----------------------------------------------------
+// ランキング
+// ----------------------------------------------------
+.title {
+    text-align: center;
+
+    h4 {
+        font-size: 1.125rem;
+    }
+
+    p {
+        color: #E8D3A2;
+    }
+}
+
+.ranking {
+    margin-top: 80px;
+    margin-inline: auto;
+
+    table {
+        margin-top: 20px;
+        margin-inline: auto;
+    }
+}
+
+/* 外側のテーブル：最大600px、画面が狭い時は100%に縮む */
+table[align="center"][width="600"] {
+    width: 100% !important;
+    max-width: 600px !important;
+    margin: 0 auto;
+}
+
+/* 内側のテーブルも同じく可変 */
+table[width="596"] {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+
+
+
+
+
+// ----------------------------------------------------
+// おすすめ商品
+// ----------------------------------------------------
+
+.recommend {
+    margin-top: 80px;
+    max-width: 80%;
+    margin-inline: auto;
+
+    .recommend-items {
+        margin-top: 40px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        /* ←1行に3個固定！ */
+        gap: 20px;
+
+        .item {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+
+            img {
+                width: 100%;
+            }
+
+            .item-name {
+                font-weight: bold;
+                margin-top: 5px;
+                display: -webkit-box;
+                -webkit-box-orient: vertical;
+                -webkit-line-clamp: 3; // 最大3行
+                overflow: hidden;
+
+                line-height: 1.2;
+                min-height: calc(1.2em * 2);
+            }
+
+            .price-box {
+                display: flex;
+                margin-top: auto;
+                padding-top: 5px;
+
+                .price {
+                    font-weight: bold;
+
+                    span {
+                        font-size: 0.75rem;
+                    }
+                }
+
+                .shipping {
+                    margin-left: 7%;
+                    font-size: 0.75rem;
+                    padding: 0px 4px;
+                    line-height: 1.5rem;
+                    background-color: rgb(148, 28, 28);
+                    color: #fff;
+                    border-radius: 5px;
+                    letter-spacing: -0.08em;
+                }
+            }
+        }
+
+        .item:hover {
+            opacity: 0.8;
+        }
+    }
+}
+
+.btn2 {
+    margin-top: 30px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.4em 0;
+    text-decoration: none;
+}
+
+.text {
+    display: inline-block;
+    margin-right: 1em;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    color: #333;
+    font-weight: bold;
+}
+
+.arrow {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 1px;
+    background: #E8D3A2;
+    border: #E8D3A2;
+}
+
+.arrow::before {
+    position: absolute;
+    top: -2px;
+    right: -5px;
+    display: block;
+    width: 0;
+    height: 0;
+    content: '';
+    border-right: 7px solid transparent;
+    border-bottom: 3px solid #E8D3A2;
+}
+
+.btn2:hover {
+    opacity: 0.8;
+}
+
+@include mixin.sp {
+    .recommend {
+        .recommend-items {
+            grid-template-columns: repeat(2, 1fr);
+
+            .item {
+                padding: 5px;
+
+
+                img {
+                    width: 100%;
+                }
+
+                .item-name {
+                    font-weight: bold;
+                    margin-top: 5px;
+                    font-size: 0.75rem;
+                }
+
+                .price {
+                    font-size: 0.875rem;
+                }
+
+                .shipping {
+                    margin-left: 10px;
+                    font-size: 0.625rem;
+                    letter-spacing: -0.06em;
+                    padding: 0px 4px;
+                    line-height: 1.3rem;
+                    background-color: rgb(148, 28, 28);
+                    color: #fff;
+                    border-radius: 5px;
+                }
+            }
+        }
+    }
+}
+
+
+// ----------------------------------------------------
+// レビュー・カレンダー
+// ----------------------------------------------------
+.box {
+    display: flex;
+    gap: 30px;
+    margin-top: 60px;
+
+    .title {
+        margin-bottom: 40px;
+    }
+}
+
+.review {
+    width: 70%;
+
+
+
+    .fukidashi {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 10px;
+        margin-top: 20px;
+        margin-bottom: 20px;
+
+        p {
+            font-weight: bold;
+            line-height: 2;
+            font-size: 1rem;
+            text-align: center;
+
+
+            span {
+                font-size: 1.125rem;
+                border-bottom: 2px solid #E8D3A2;
+            }
+        }
+
+        @include mixin.sp {
+            p {
+                font-size: clamp(14px, 3.5vw, 16px);
+                letter-spacing: -0.09em;
+
+                span {
+                    font-size: clamp(16px, 3.5vw, 18px);
+                }
+            }
+        }
+    }
+
+    .fukidashi::before {
+        content: "";
+        width: 50px;
+        height: 2px;
+        transform: rotate(60deg);
+        box-sizing: border-box;
+        background-color: #333333;
+    }
+
+    .fukidashi::after {
+        content: "";
+        width: 50px;
+        height: 2px;
+        transform: rotate(-60deg);
+        box-sizing: border-box;
+        background-color: #333333;
+    }
+
+    @include mixin.sp {
+
+        .fukidashi::before,
+        .fukidashi::after {
+            width: 60px;
+            height: 1.5px;
+        }
+    }
+
+    .btn_coupon {
+        width: 240px;
+        line-height: 50px;
+        text-align: center;
+        text-decoration: none;
+        color: #fff;
+        background-color: #c7ab6b;
+        margin-inline: auto;
+    }
+
+    .btn_coupon a {
+        display: inline-block;
+        width: 240px;
+        line-height: 50px;
+        text-align: center;
+        text-decoration: none;
+        color: #fff;
+        background-color: #c7ab6b;
+        position: relative;
+        font-size: 1rem;
+
+    }
+
+    .btn_coupon a::before {
+        border-right: 2px solid #fff;
+        border-top: 2px solid #fff;
+        bottom: 0;
+        content: "";
+        height: 7px;
+        width: 7px;
+        margin: auto;
+        position: absolute;
+        right: 30px;
+        top: 0;
+        transform: rotate(45deg);
+        transition: right .8s;
+    }
+
+    .btn_coupon a:hover::before {
+        right: 20px;
+    }
+
+    @include mixin.sp {
+        .btn_coupon {
+            width: 200px;
+        }
+
+        .btn_coupon a {
+            width: 200px;
+            font-size: 0.875rem;
+        }
+
+        .btn_coupon a::before {
+            right: 25px;
+        }
+
+    }
+}
+
+.calendar {
+    width: 30%;
+    text-align: center;
+
+    .calendar-text {
+        width: 180px;
+        margin-inline: auto;
+        margin-top: 5px;
+
+        p {
+            text-align: left;
+            font-family: initial;
+            font-size: 0.75rem;
+
+            span {
+                color: #FFCC99;
+            }
+        }
+    }
+}
+
+@include mixin.sp {
+    .box {
+        display: block;
+        gap: 0px;
+
+        .title {
+            margin-bottom: 20px;
+        }
+    }
+
+    .review,
+    .calendar {
+        width: 100%;
+    }
+
+    .review {
+        table {
+            margin-inline: auto;
+        }
+    }
+
+    .calendar {
+        margin-top: 80px;
+    }
+}
+
+// ----------------------------------------------------
+// フッター
+// ----------------------------------------------------
+footer {
+    margin-top: 80px;
+
+    .footer-logo {
+        text-align: center;
+
+        img {
+            width: 120px;
+        }
+    }
+
+    .footer-navi {
+        margin-inline: auto;
+        margin-top: 25px;
+        padding-bottom: 20px;
+        display: flex;
+        justify-content: space-between;
+        max-width: 500px;
+
+        li {
+            a {
+                color: #555555;
+                font-size: 0.75rem;
+            }
+
+            a:hover {
+                opacity: 0.6;
+            }
+        }
+
+    }
+}
